@@ -500,7 +500,12 @@ class LagRBFCtx:
     # write to disk only on rank 0
     rank = comm.getRank()
     if rank == 0:
-      swarm = PolyData(output_points.coords)
+      if self.dim == 2:
+        coords_3d = np.zeros((output_points.coords.shape[0], 3), dtype=self.PetscReal)
+        coords_3d[:, :2] = output_points.coords
+        swarm = PolyData(coords_3d)
+      else:
+        swarm = PolyData(output_points.coords)
       idx = 0
       for fieldname, bs in fields_size.items():
         swarm.point_data[fieldname] = output_points.values[:, idx:idx+bs]
