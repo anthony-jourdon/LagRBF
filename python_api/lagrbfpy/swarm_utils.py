@@ -350,7 +350,7 @@ class PointSwarm(pvs.PolyData):
     bases = self.bases
 
     if dim == 2:
-      u     = halton_sequence(indices, bases[0])
+      u     = halton_sequence(indices+1, bases[0])
       params[:,0] = np.sqrt( ( L[0]*L[0] - O[0]*O[0] )*u + O[0]*O[0] )
       params[:,1] = O[1] + indices * (L[1] - O[1]) / (npoints - 1)
     elif dim == 3:
